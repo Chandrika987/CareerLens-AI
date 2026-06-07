@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String           @id @default(cuid())
+  clerkId       String           @unique
+  email         String           @unique
+  name          String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  resumes       Resume[]
+  githubProfiles GitHubProfile[]
+  jobDescriptions JobDescription[]
+  analyses      Analysis[]
+  roadmaps      CareerRoadmap[]
+}
+
+model Resume {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fileName      String?
+  rawText       String    @db.Text
+  parsedData    Json?
+  atsScore      Float?
+  strengthScore Float?
+  recruiterScore Float?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  analyses      Analysis[]
+}
+
+model GitHubProfile {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  username      String
+  profileUrl    String
+  rawData       Json?
+  parsedData    Json?
+  strengthScore Float?
+  credibilityScore Float?
+  appealScore   Float?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  analyses      Analysis[]
+}
+
+model JobDescription {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String?
+  company       String?
+  rawText       String    @db.Text
+  parsedData    Json?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  analyses      Analysis[]
+}
+
+model Analysis {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resumeId          String?
+  resume            Resume?   @relation(fields: [resumeId], references: [id], onDelete: SetNull)
+  githubProfileId   String?
+  githubProfile     GitHubProfile? @relation(fields: [githubProfileId], references: [id], onDelete: SetNull)
+  jobDescriptionId  String?
+  jobDescription    JobDescription? @relation(fields: [jobDescriptionId], references: [id], onDelete: SetNull)
+  careerHealthScore Float?
+  matchPercentage   Float?
+  recruiterReadiness Float?
+  insights          Json?
+  rejectionReasons  Json?
+  recruiterSimulation Json?
+  status            AnalysisStatus @default(PENDING)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  skillGaps         SkillGap[]
+  suggestions       ImprovementSuggestion[]
+  roadmap           CareerRoadmap?
+}
+
+enum AnalysisStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model SkillGap {
+  id          String   @id @default(cuid())
+  analysisId  String
+  analysis    Analysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  skill       String
+  category    String?
+  importance  String   @default("medium")
+  priority    Int      @default(0)
+  hasSkill    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model ImprovementSuggestion {
+  id          String   @id @default(cuid())
+  analysisId  String
+  analysis    Analysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  category    String
+  title       String
+  description String   @db.Text
+  priority    String   @default("medium")
+  impact      String?
+  createdAt   DateTime @default(now())
+}
+
+model CareerRoadmap {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  analysisId      String   @unique
+  analysis        Analysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  resumePlan      Json?
+  projectPlan     Json?
+  skillRoadmap    Json?
+  interviewPlan   Json?
+  actionPlan      Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

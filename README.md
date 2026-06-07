@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareerLens AI
 
-## Getting Started
+**Transform resumes, GitHub profiles, and job descriptions into actionable career intelligence.**
 
-First, run the development server:
+> *Google Analytics for Your Career* — **AI Meets Data: From Noise to Insight**
+
+## Quick Start
 
 ```bash
+cd careerlens-ai
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) → **Launch Console** → explore demo data instantly.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Feature | Description |
+|---------|-------------|
+| Resume Intelligence | ATS scoring, keyword gaps, weak bullets, formatting issues |
+| GitHub Intelligence | Live repo analysis, README quality, portfolio signals |
+| Job Match | Skill gap table, match %, learning recommendations |
+| AI Career Coach | 4-plan roadmap: resume, projects, skills, interview |
+| Career Dashboard | Scores, trends, radar charts, skill heatmaps |
+| **Differentiators** | Career Health Score, Recruiter Simulation, Rejection Analysis |
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Frontend:** Next.js 15, React 19, TypeScript, TailwindCSS, Shadcn UI
+- **Backend:** Next.js API Routes
+- **Database:** PostgreSQL (Neon) + Prisma ORM
+- **Auth:** Clerk (optional)
+- **AI:** Azure OpenAI GPT-4o
+- **Charts:** Recharts
+- **Deploy:** Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+careerlens-ai/
+├── docs/           # PRD, Architecture, Demo Script, Deployment
+├── prisma/         # Database schema
+├── src/
+│   ├── app/        # Pages + API routes
+│   ├── components/ # UI, charts, forms
+│   ├── hooks/      # Client hooks
+│   └── lib/        # AI pipeline, parsers, types
+└── vercel.json
+```
 
-## Deploy on Vercel
+## API Endpoints
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/resume/upload` | Parse & analyze resume |
+| POST | `/api/github/analyze` | Analyze GitHub profile |
+| POST | `/api/job/parse` | Parse job description |
+| POST | `/api/analyze/full` | Full analysis pipeline |
+| GET | `/api/dashboard` | Dashboard data |
+| GET | `/api/analysis/:id` | Get analysis by ID |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Demo Mode
+
+Set `DEMO_MODE=true` in `.env.local` to run without Azure OpenAI, database, or Clerk. Rich demo data powers all dashboard pages.
+
+## Documentation
+
+- [Product Requirements](docs/PRD.md)
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Demo Script](docs/DEMO_SCRIPT.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+
+## Scripts
+
+```bash
+npm run dev          # Development server
+npm run build        # Production build
+npm run test         # Run tests
+npm run db:push      # Push Prisma schema to Neon
+npm run db:studio    # Open Prisma Studio
+```
+
+## License
+
+MIT — Open Source AI Career Intelligence Platform
